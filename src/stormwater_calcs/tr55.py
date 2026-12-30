@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, asdict
 
-# Chapter 3, Eq. 3-3 / 3-4 / Appendix F: shallow concentrated flow velocity coefficients
+# Appendix F, equations for Figure 3-1: V = coeff * s^0.5 (ft/s)
 SHALLOW_COEFF = {"unpaved": 16.1345, "paved": 20.3282}
 
 
@@ -30,7 +30,10 @@ def runoff_depth(p_in: float, cn: float, ia_ratio: float = 0.2) -> float:
 
 
 def sheet_flow_time(n: float, length_ft: float, p2_in: float, slope: float) -> float:
-    """Sheet flow travel time (hr). TR-55 Eq. 3-3. Length limited to 300 ft (TR-55 recommends <= 100 ft in later guidance)."""
+    """Sheet flow travel time (hr). TR-55 Eq. 3-3. TR-55 (1986) limits length to 300 ft.
+
+    Many agencies now use a 100 ft limit; check local criteria.
+    """
     if length_ft > 300:
         raise ValueError("TR-55 limits sheet flow length to 300 ft")
     _check_positive(n=n, length_ft=length_ft, p2_in=p2_in, slope=slope)

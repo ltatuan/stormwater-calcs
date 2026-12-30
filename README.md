@@ -10,7 +10,7 @@ Transparent, tested stormwater calculations for US site design — usable from P
 
 ## Why
 
-Spreadsheet calcs are hard to review and easy to break. Every function here is small and documented with its source. The TR-55 functions are checked against published worked examples; the Rational and WQMP functions are checked against hand calculations only.
+Spreadsheet calcs are hard to review and easy to break. Every function here is small and documented with its source. TR-55 results are checked against the published tables and worked example. WQMP runoff coefficients are checked against the county documents; DCV volumes and the Rational Method are checked by hand calculation.
 
 ## Verification
 
@@ -19,7 +19,12 @@ Spreadsheet calcs are hard to review and easy to break. Every function here is s
 | TR-55 Table 2-1, P = 5.0 in, CN = 80 | Q = 2.89 in | 2.893 in |
 | TR-55 Example 3-1, sheet flow (AB) | 0.30 hr | 0.296 hr |
 | TR-55 Example 3-1, shallow flow (BC) | 0.24 hr | 0.241 hr |
+| TR-55 Example 3-1, channel flow (CD) | 0.99 hr | 0.991 hr |
 | TR-55 Example 3-1, total Tc | 1.53 hr | 1.528 hr |
+| Riverside VBMP worksheet, C at If = 1.0 | 0.89 | 0.892 |
+| OCTA sample calc (OC TGD formula), C at imp = 75% | 0.71 | 0.7125 |
+
+The tests also cover all 13 curve numbers of Table 2-1 at P = 3.0 and 5.0 in.
 
 Run them yourself: `pytest`
 
@@ -74,8 +79,14 @@ The CLI is designed to be called by agents (Claude Code, Codex, Copilot, etc.). 
 ## Limitations
 
 - US customary units only.
-- WQMP coefficients and design storm depths change between manual editions. The runoff coefficient formulas here have not yet been checked against the current manuals. **Verify against the current governing manual for your jurisdiction.**
+- `riverside` expects the **effective** impervious fraction (If) from the Handbook table. Landscaping is 0.10, not 0.
+- `riverside` covers the Santa Ana and Santa Margarita regions. The Whitewater region uses a fixed 0.40 in depth instead of the isohyetal map.
+- WQMP coefficients and design storm depths change between manual editions. Formulas were checked against the Riverside Handbook (9/2011 and 6/2018) and the OC TGD worksheets (12/2013). **Verify against the current governing manual for your jurisdiction.**
 - This is a calculation aid, not a substitute for engineering judgment or the review of a licensed engineer.
+
+## License
+
+[MIT](LICENSE)
 
 ## Roadmap
 

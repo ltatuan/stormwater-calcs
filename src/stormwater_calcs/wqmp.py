@@ -5,11 +5,17 @@ DCV (cu ft) = C * d * A * 43560 / 12
     A : drainage area (acres)
     C : runoff coefficient as a function of impervious fraction
 
+For "riverside", imp is the EFFECTIVE impervious fraction If from the Handbook
+table, not simply paved area / total area. Landscaping, for example, has
+If = 0.10, not 0. Use an area-weighted If for mixed surfaces.
+
 Runoff coefficient formulas implemented:
     "riverside": C = 0.858*imp^3 - 0.78*imp^2 + 0.774*imp + 0.04
-                 (Riverside County LID BMP Design Handbook)
+                 (Riverside County LID BMP Design Handbook, 9/2011, Sec. 2.1.1 Santa Ana;
+                 Santa Margarita Region edition, rev. 6/2018, Sec. 2.1)
+                 Whitewater Region uses a fixed 0.40 in depth, not the isohyetal map.
     "orange":    C = 0.75*imp + 0.15
-                 (Orange County Technical Guidance Document)
+                 (Orange County TGD, 12/20/2013, Worksheet B)
 
 ALWAYS verify coefficients and storm depth against the current edition of the
 governing manual before using results on a project. Jurisdictions update them.

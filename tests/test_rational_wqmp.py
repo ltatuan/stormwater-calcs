@@ -22,6 +22,16 @@ def test_orange_c_endpoints():
     assert wqmp.runoff_coefficient(1.0, "orange") == pytest.approx(0.90)
 
 
+def test_riverside_c_matches_wqmp_worksheet():
+    # Riverside Santa Ana VBMP worksheet: roofs / concrete, If = 1.0 -> C = 0.89
+    assert round(wqmp.runoff_coefficient(1.0, "riverside"), 2) == 0.89
+
+
+def test_orange_c_matches_octa_sample():
+    # OCTA 2023 ECP Tier 1 sample calculation (cites OC TGD): imp = 75% -> C = 0.71
+    assert wqmp.runoff_coefficient(0.75, "orange") == pytest.approx(0.71, abs=0.005)
+
+
 def test_dcv_hand_calc():
     # 1 ac, 100% impervious, d = 1.0 in, Orange: 0.90 * 1/12 * 43560 = 3267 cf
     assert wqmp.design_capture_volume(1.0, 1.0, 1.0, "orange")["dcv_cuft"] == pytest.approx(3267.0)
