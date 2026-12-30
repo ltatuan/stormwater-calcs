@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+
+# Never commit project/client files
+*.dwg
+*.dwl
+*.dwl2
+*.bak
+*.hcp
+*.spf
+data/private/
